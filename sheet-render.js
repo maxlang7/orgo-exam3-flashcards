@@ -15,6 +15,21 @@ function renderSheetReaction(svg, card, mode, revealed) {
   const showProduct = revealed || mode !== 'product';
 
   function renderSide(species, left, available, y) {
+    if (card.id === 1) {
+      const key = species[0];
+      const boxW = 150;
+      const boxH = 124;
+      const structure = node('svg', {
+        x: left + (available - boxW) / 2, y: y - 62, width: boxW, height: boxH, overflow: 'visible'
+      });
+      drawMolecule3d(structure, hydrationModels[key], hydrationSpeciesNames[key]);
+      group.append(structure);
+      group.append(node('text', {
+        x: left + available / 2, y: y + 82,
+        'text-anchor': 'middle', class: 'molecule-hint', 'aria-hidden': 'true'
+      }, 'Drag to rotate'));
+      return;
+    }
     const groupWidth = species.reduce((sum, key) => sum + sheetStructures.get(key)[0], 0)
       + (species.length - 1) * 24;
     const scale = Math.min(1.12, available / groupWidth);
@@ -40,7 +55,7 @@ function renderSheetReaction(svg, card, mode, revealed) {
 
   let top = 8;
   for (const [index, path] of card.paths.entries()) {
-    const height = Math.max(132, path.routes.length * rowHeight);
+    const height = Math.max(card.id === 1 ? 188 : 132, path.routes.length * rowHeight);
     const center = top + height / 2;
     if (index > 0) {
       group.append(node('line', {x1: 16, y1: top, x2: width - 16, y2: top, class: 'sheet-divider'}));
@@ -66,6 +81,7 @@ function renderSheetReaction(svg, card, mode, revealed) {
     }
     top += height;
   }
+  svg.setAttribute('role', card.id === 1 ? 'group' : 'img');
   if (mode === 'mechanism') {
     svg.setAttribute('aria-label', [card.name, ...card.paths.flatMap(path => path.routes.flatMap(lines => lines.slice(0, 2)))].join('. '));
   }

@@ -61,7 +61,8 @@ function updateVisibility() {
     ? 'Starting structure and product. Work out the reagents.'
     : 'Starting structure and reagents. Work out the product.';
   $('reaction').setAttribute('aria-label', label);
-  if (sheetBeta) renderSheetReaction($('reaction'), current, mode, revealed);
+  if (current.id === 1) renderSheetReaction($('reaction'), sheetDeck[0], mode, revealed);
+  else if (sheetBeta) renderSheetReaction($('reaction'), current, mode, revealed);
   else renderReagentRoutes($('reaction'), current, mode, revealed);
 }
 let cancelMorph = null;
@@ -139,7 +140,8 @@ function startMechanism() {
   const mechanism = mechanismFor(current.id);
   attempt = createAttempt(mechanism);
   $('mech-overview').open = true;
-  if (sheetBeta) renderSheetReaction($('mech-scheme'), current, 'mechanism', true);
+  if (current.id === 1) renderSheetReaction($('mech-scheme'), sheetDeck[0], 'mechanism', true);
+  else if (sheetBeta) renderSheetReaction($('mech-scheme'), current, 'mechanism', true);
   else renderReagentRoutes($('mech-scheme'), current, 'mechanism', true, mechanism);
   $('mech-stages').replaceChildren(...mechanism.steps.map(step => {
     const item = document.createElement('li');
@@ -155,6 +157,7 @@ function startMechanism() {
 }
 function paintMechanism(outcome) {
   const view = attempt.view();
+  renderHydrationStep($('hydration-step-3d'), current.id === 1 ? (view.finished ? 3 : view.stepNumber - 1) : null);
   renderMechanism($('mech-svg'), view, outcome, Number(options.speed));
   $('instruction').textContent = view.prompt;
   $('mech-step').textContent = view.finished ? 'Product' : `Step ${view.stepNumber} of ${view.stepCount}`;

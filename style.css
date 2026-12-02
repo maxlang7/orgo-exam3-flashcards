@@ -320,3 +320,14 @@ footer > span { margin-left:auto; flex-shrink:0; }
   .pka-study-card { padding:20px 14px; }
   .pka-practice-header { flex-wrap:wrap; gap:10px; }
 }
+
+.molecule-3d { cursor: grab; touch-action: none; user-select: none; }
+.molecule-3d:active { cursor: grabbing; }
+.molecule-hint { font: 13px "DM Sans", system-ui, sans-serif; fill: var(--muted); }
+#hydration-step-3d { margin-top: 12px; border-block: 1px solid var(--line); padding: 10px 0 14px; }
+#hydration-step-3d > summary { color: var(--green); font-size: 14px; font-weight: 650; }
+.molecule-3d-hint { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.molecule-3d-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2rem; padding-top: 12px; }
+.molecule-3d-row figure { margin: 0; text-align: center; }
+.molecule-3d-row svg { display: block; width: min(240px, 70vw); height: auto; margin: 0 auto; }
+.molecule-3d-row figcaption { margin-top: 4px; font-size: 13px; color: var(--muted); }
